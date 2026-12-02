@@ -43,21 +43,11 @@ SETUP
        pass insert nas-backup/email/to
    Keep a copy of the restic password somewhere off this machine: without it the
    backups can never be decrypted.
-3. Hetzner Storage Box:
-   - Create a sub-account limited to its own directory, with SSH enabled.
-   - Enable automatic snapshots (for example weekly, keep 2). They can't be deleted
-     over SSH, so they survive someone wiping the repository with a stolen key.
-   - Create a key and install it:
-         ssh-keygen -t ed25519 -f ~/.ssh/nas_backup_hetzner -N ''
-         cat ~/.ssh/nas_backup_hetzner.pub | ssh -p 23 <sub-account>@<box> install-ssh-key
-   - Add an alias to ~/.ssh/config:
-         Host nas-backup-hetzner
-             HostName <box>.your-storagebox.de
-             User <sub-account>
-             Port 23
-             IdentityFile ~/.ssh/nas_backup_hetzner
-   - Load the key into ssh-agent after every boot:
-         ssh-add ~/.ssh/nas_backup_hetzner
+3. Set up the destination. For a Hetzner Storage Box (account, sub-account, snapshots,
+   SSH key, ~/.ssh/config alias), follow docs/hetzner-storage-box.md in this repo:
+   https://github.com/1npo/gists/blob/main/docs/hetzner-storage-box.md
+   Load each SFTP repository's key into ssh-agent after every boot:
+       ssh-add ~/.ssh/nas_backup_hetzner
 4. Mount the share read-only (fstab or systemd automount), then create the sentinel
    from a machine with write access:  touch /path/to/share/.nas-backup-sentinel
 5. Write the config, then:
