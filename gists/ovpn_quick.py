@@ -1,3 +1,16 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["requests"]
+# ///
+"""Connect to NordVPN with OpenVPN, using NordVPN's recommended US server by default.
+
+Downloads NordVPN's OpenVPN configs when the chosen server's config is missing. Reads the
+service credentials from the NORD_USER and NORD_PASS environment variables.
+
+Test: none yet
+"""
+
 import argparse
 import json
 import logging
